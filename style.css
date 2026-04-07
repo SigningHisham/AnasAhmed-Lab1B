@@ -1,0 +1,67 @@
+/* BREAKPOINTS 
+Base: 320px+ | Tablet: 600px+ | Desktop: 1024px+ 
+*/
+
+/* 1. New Fonts (Montserrat & Open Sans) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+  /* 2. Brand New Color Palette (Blue/Teal instead of Navy/Beige) */
+  --color-primary: #0f4c5c; 
+  --color-secondary: #1b2a41; 
+  --color-accent: #e36414; 
+  --color-text: #2b2d42;
+  --color-muted: #8d99ae;
+  --color-surface: #edf2f4;
+  
+  --font-body: 'Open Sans', sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+  
+  --space-sm: 0.8rem;
+  --space-md: 1.6rem;
+  --space-lg: 3.2rem;
+}
+
+/* Task 1: Reset */
+html { font-size: 62.5%; } 
+body { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); color: var(--color-text); background-color: var(--color-surface); }
+*, *::before, *::after { box-sizing: inherit; }
+
+/* Task 2: Typography */
+h1, h2, h3 { font-family: var(--font-heading); color: var(--color-primary); }
+p { font-size: 1.6rem; line-height: 1.7; }
+
+/* Task 3: Sticky Nav & Flexbox */
+nav { position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; background-color: var(--color-primary); padding: var(--space-md); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.nav-links { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
+.nav-links a { color: white; text-decoration: none; font-size: 1.5rem; transition: color 0.3s; }
+.nav-links a:hover { color: var(--color-accent); }
+.nav-links a.active { border-bottom: 3px solid var(--color-accent); padding-bottom: 2px;}
+
+/* Task 4 & 5: Grid & Responsive */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); padding: var(--space-lg); }
+.card { background: white; padding: var(--space-md); border-radius: 12px; box-shadow: 0 5px 10px rgba(0,0,0,0.05); transition: transform 0.3s; border: 1px solid #e2e8f0; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+
+@media (min-width: 600px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { 
+    .card-grid { grid-template-columns: repeat(3, 1fr); } 
+    .sidebar-layout { display: grid; grid-template-columns: 1fr 300px; gap: var(--space-lg); padding: var(--space-lg); }
+}
+
+/* Task 6: Forms & Tables */
+input, textarea, select { width: 100%; padding: 1.2rem; border: 1px solid var(--color-muted); border-radius: 6px; margin-top: 0.5rem; font-family: var(--font-body); }
+input:focus, textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(227, 100, 20, 0.2); }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+th, td { padding: 1.5rem; border-bottom: 1px solid #ddd; text-align: left; font-size: 1.4rem; }
+th { background-color: var(--color-secondary); color: white; }
+tbody tr:nth-child(even) { background-color: var(--color-surface); }
+img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* --- THESE ARE THE MISSING CLASSES WE ADDED TO HTML EARLIER --- */
+.page-container { padding: var(--space-lg); }
+.contact-container { max-width: 600px; margin: var(--space-lg) auto; background: white; padding: var(--space-lg); border-radius: 12px; box-shadow: 0 5px 10px rgba(0,0,0,0.05); }
+.btn-submit { background-color: var(--color-accent); color: white; padding: 1.2rem 2.4rem; border: none; border-radius: 6px; margin-top: 1.5rem; cursor: pointer; font-size: 1.6rem; font-weight: bold; transition: background-color 0.3s; }
+.btn-submit:hover { background-color: #c9550c; }
+.nav-brand { color: white; font-size: 2rem; font-family: var(--font-heading); text-decoration: none; }
+.skills-list { display: flex; gap: 1rem; list-style: none; padding: 0; flex-wrap: wrap; }
